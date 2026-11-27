@@ -1,25 +1,27 @@
 # ProofPlay
 
-**Play the route. Prove every move. Claim the reward.**
+**A playable prototype for prepaid game-completion rewards.**
 
-ProofPlay lets a community host reserve a completion reward for an invited player before a game starts. A small delivery puzzle demonstrates the complete lifecycle: the program checks every move, MagicBlock executes gameplay on an Ephemeral Rollup, the result settles to Solana, and only the invited player can claim an earned reward.
+A host reserves a reward for one invited wallet. The game checks that player’s moves on MagicBlock, then settles the result to Solana before payout. The courier puzzle is the sample game: four deliveries, a 40-move budget and a return to the depot.
 
-[Play the demo](https://bebe0307mz.github.io/proofplay/) · [Watch the 74-second walkthrough](https://bebe0307mz.github.io/proofplay/demo.html) · [MagicBlock documentation](https://docs.magicblock.gg/pages/ephemeral-rollups-ers/how-to-guide/anchor) · [Solana Blitz V10](https://luma.com/hedv5sgh)
+The prototype demonstrates a reward rule enforced alongside game rules. It does not establish that players or hosts want this particular puzzle.
+
+[Play the demo](https://bebe0307mz.github.io/proofplay/) · [Watch the 51-second walkthrough](https://bebe0307mz.github.io/proofplay/demo.html) · [MagicBlock documentation](https://docs.magicblock.gg/pages/ephemeral-rollups-ers/how-to-guide/anchor) · [Solana Blitz V10](https://luma.com/hedv5sgh)
 
 ## The problem and the scope
 
 A host who accepts a client-submitted score must trust the client or operate a validation server. A player who earns a reward still relies on the host to pay it. Moving every gameplay action to the base layer adds transaction fees and, without a session, repeated signing friction.
 
-ProofPlay binds a prepaid reward to published rules and an invited wallet. It validates the route in the same Solana program that controls the reward. The browser never submits a score. This is a narrowly scoped prototype and a product hypothesis, not a claim of validated market demand.
+ProofPlay binds a prepaid reward to published rules and an invited wallet. It validates the route in the same Solana program that controls the reward. The browser never submits a score. The initial customer hypothesis is a builder running wallet-based game quests who wants the game result and payout rule enforced together. No customer interviews or demand validation have been completed.
 
 The challenge: visit four delivery stops on a 7×7 map and return to the depot within 40 moves. One funded invitation gives one attempt. An optimal route is 28 moves; the public puzzle is automatable. **Valid play is not proof of human identity or human skill.**
 
 ## Try it in a minute
 
-1. Open the demo and choose **Let’s play**. No wallet is needed for practice.
+1. Open the demo and start practice. No wallet is needed.
 2. Use arrow keys, WASD, the touch controls or adjacent streets. Visit A–D, then return home.
 3. Finish the route. Practice is explicitly local and has no payout.
-4. Open **The proof** for recorded integration evidence, or create a funded **devnet** invitation to execute your own run.
+4. Inspect the recorded run for integration evidence, or create a funded **devnet** invitation to execute your own run.
 
 For a live run, connect Phantom/Solflare or create a temporary test wallet from the wallet panel. Fund it with devnet SOL from [the Solana faucet](https://faucet.solana.com). Temporary wallet keys exist only in tab memory and are lost on reload; use an extension for durable access. Never send real assets to a temporary wallet.
 
@@ -74,13 +76,17 @@ npm run verify
 
 The script spends devnet tokens only, preserves transaction IDs as it runs, and refuses to overwrite completed evidence. Do not commit wallet keys. See [architecture and rules](docs/ARCHITECTURE.md) and [validation](docs/VALIDATION.md).
 
-## Why MagicBlock is necessary here
+## What MagicBlock does here
 
 The challenge account is created on Solana, delegated to the MagicBlock Asia devnet validator, and updated by the exact same SBF program on the ER. Every move is a signed, rule-checked transaction. A final commit-and-undelegate returns the result to Solana before the reward can be claimed.
 
 Normal ER transactions currently have zero transaction fees. This does **not** make the lifecycle free: base-layer transactions, account rent, delegation deposits and settlement/session charges still apply. [MagicBlock fee documentation](https://docs.magicblock.gg/pages/ephemeral-rollups-ers/introduction/fees-and-commit-economics)
 
 Privacy and randomness are not needed for this fixed public puzzle. We deliberately do not claim VRF, private play or the MagicBlock Session Keys SDK; the program implements its own narrowly scoped session authority.
+
+## Review and demo provenance
+
+The interface and pitch were reviewed in separate AI judge and UI/UX roles on 27 November 2026. This was an internal critique, not a human user study, official judging panel or external audit. See [review findings](docs/REVIEW.md). The recorded onchain runs occurred on 26 November; refreshing the interface does not turn those records into new transactions. See [demo provenance](docs/DEMO.md).
 
 ## Limits
 

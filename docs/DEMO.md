@@ -1,23 +1,21 @@
-# Pitch and demo
+# Demo provenance
 
 Public player page: https://bebe0307mz.github.io/proofplay/demo.html
 
-Direct MP4: https://bebe0307mz.github.io/proofplay/proofplay-demo.mp4
+Primary MP4: https://bebe0307mz.github.io/proofplay/proofplay-demo.mp4
 
-Duration: approximately 74 seconds. 1920×1080 H.264/AAC. English WebVTT captions are included. Narration is synthetic (macOS Samantha). No music. Footage consists of actual app captures, edited into a short walkthrough; playback timing is editorial and must not be used as a transaction-latency benchmark.
+## Current interface walkthrough — 27 November 2026
 
-## What is shown
+51 seconds, 1920×1080 H.264, silent with embedded explanatory captions and an optional WebVTT track. Actual UI screenshots are edited into a walkthrough; timing is editorial, not a transaction-latency benchmark.
 
-1. The problem: a promised completion reward should follow published rules.
-2. A real 0.01 devnet SOL funded invitation.
-3. A scoped session and 28 actual MagicBlock moves through the browser.
-4. A completed route settled back to Solana.
-5. A confirmed escrow payout.
-6. The separate adversarial validation run's rejected transactions and independent verifier.
-7. Play/source links and the valid-play-versus-human-identity limitation.
+The sequence shows the game, host form, condensed local practice, and completion in 28 moves. It then explicitly switches to a separate finalized devnet result and its transaction evidence. Practice sends no transactions. Loading the recorded account is a fresh read, not a new payout.
 
-The filmed browser run uses one temporary wallet as sponsor and recipient, explicitly a self-funded test. Its challenge is `HTXraktf2MnKxKQNrF2GA3paLQ2asmeMPDAVCjKLLm6Z`; exact transaction links are preserved in `public/evidence/browser-run.json`. It was created, activated, played, settled and claimed through UI controls.
+The recorded account is `AJaeHeu8QwAgBFyG5CvxU4VNuqEP5D8kBD3noJuXt8vW`. Its separate sponsor/player/session/stranger run is preserved in `public/evidence/live.json`. Caption text, durations and screenshot labels are in `public/evidence/demo-edit.json`.
 
-The separate automation-driven run uses different sponsor/player/session/stranger wallets and is recorded in `public/evidence/live.json`. The video labels that as the separate validation run. Neither run uses mainnet or real-value tokens.
+## Original onchain walkthrough — 26 November 2026
 
-The narration, scene timing, source capture labels and run provenance are in `public/evidence/demo-edit.json`.
+The original approximately 74-second video is retained at https://bebe0307mz.github.io/proofplay/proofplay-onchain-recording.mp4 and inside a labelled disclosure on the demo page. It shows the earlier interface, uses synthetic macOS Samantha narration, and contains actual app captures with edited timing. It is implementation evidence, not footage of the revised interface.
+
+The filmed browser run uses one temporary wallet as sponsor and recipient, explicitly a self-funded test. Challenge `HTXraktf2MnKxKQNrF2GA3paLQ2asmeMPDAVCjKLLm6Z` was created, activated, played for 28 MagicBlock moves, settled and claimed through UI controls. Its receipts remain in `public/evidence/browser-run.json`; the original narration/edit manifest is `public/evidence/onchain-edit.json`.
+
+Neither recording uses mainnet or real-value tokens. The fixed game is bot-solvable; valid play is not evidence of human identity or skill.

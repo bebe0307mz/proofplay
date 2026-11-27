@@ -7,9 +7,9 @@ Target: **Friday, 27 November 2026, 22:00 Singapore / 14:00 UTC**. Source: event
 **Project name:** ProofPlay
 
 **Description:**
-ProofPlay turns a community challenge into a reward promise the program can enforce. A host funds an invitation for a specific player. The player completes a delivery-route puzzle, with each move validated by a Solana program running on MagicBlock’s Ephemeral Rollup. The program computes completion from the route rather than trusting an uploaded score. After commit-and-undelegate settles the result to Solana, only the invited wallet can claim the escrowed reward. Practice is playable without a wallet; funded runs use devnet test SOL. The prototype includes scoped session signing, replayable moves, deadline/refund rules, transaction evidence and a read-only verifier. It verifies valid play, not human identity or bot resistance.
+ProofPlay is a working prototype for prepaid game-completion rewards. A host reserves devnet SOL for an invited wallet. In the sample courier game, the player visits four stops and returns home within 40 moves. The same Solana program checks the moves on MagicBlock’s Ephemeral Rollup and controls the escrow. The client never uploads a score. After the result settles to Solana, the invited player can claim the reward. Practice requires no wallet. The public evidence includes a completed 28-move run, exact 0.01 test-SOL payout, rejected invalid actions and a read-only verifier. The fixed puzzle is bot-solvable: this demonstrates enforced game and payout rules, not human identity or bot resistance.
 
-**Suggested categories:** Games, Consumer, Infra (up to three).
+**Suggested categories:** Games, Infra.
 
 **Project website:** https://bebe0307mz.github.io/proofplay/
 
@@ -24,7 +24,11 @@ This is the real MagicBlock delegation transaction. The evidence file also recor
 **Program address:** `CDszfAGqEWTviKM6m49Gqy6D39BwDFwYDsrSYc49hw3R`
 
 **Additional information:**
-Built during Blitz V10 with AI coding assistance. MagicBlock integration is Ephemeral Rollups via the Rust SDK: delegation, per-move transactions, and commit-and-undelegate. The client uses an application-scoped session authority. No VRF, privacy or Session Keys SDK integration is claimed. Testnet only, upgrade authority retained, public puzzle is automatable. See README, exact evidence and verification commands.
+Built during Blitz V10 with AI coding assistance. Intended as a playable integration prototype for builders experimenting with wallet-based game rewards; customer demand has not been validated. MagicBlock integration is Ephemeral Rollups via the Rust SDK: delegation, per-move transactions, and commit-and-undelegate. The client uses an application-scoped session authority. No VRF, privacy or Session Keys SDK integration is claimed. Testnet only, upgrade authority retained, public puzzle is automatable. See README, exact evidence and verification commands.
+
+## Evidence and demo provenance
+
+The onchain runs were completed on 26 November 2026 (Singapore). The interface and submission copy were revised after internal AI role reviews on 27 November. These are separate facts: an updated walkthrough or interface does not represent a new onchain run. See `docs/DEMO.md` for which footage and receipts support each claim.
 
 ## Human fields to fill
 
